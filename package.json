@@ -1,0 +1,37 @@
+{
+  "name": "ndh-admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "NODE_ENV=production vite build",
+    "start": "NODE_ENV=production node server.ts",
+    "lint": "tsc --noEmit && eslint firestore.rules"
+  },
+  "dependencies": {
+    "@eslint/js": "^10.0.1",
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vis.gl/react-google-maps": "^1.10.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "express": "^4.21.2",
+    "firebase": "^13.5.1",
+    "globals": "^17.15.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "devDependencies": {
+    "@types/google.maps": "^3.67.1"
+  }
+}

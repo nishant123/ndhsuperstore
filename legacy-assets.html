@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NDH Admin Assets</title>
+  <meta name="description" content="Migrated static asset browser and theme preview for the imported nishant123/ndh Clip-One admin template repository." />
+  <meta property="og:title" content="NDH Admin Assets" />
+  <meta property="og:description" content="Migrated static asset browser and theme preview for the imported nishant123/ndh Clip-One admin template repository." />
+  <link rel="stylesheet" href="/admin/assets/fonts/style.css" />
+  <link id="skin_color" rel="stylesheet" href="/admin/assets/css/theme_light.css" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #333333;
+      min-height: 100vh;
+    }
+    a {
+      color: #007aff;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .navbar-inverse {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid #c8c7cc;
+      padding: 0 24px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .navbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .navbar-brand:hover {
+      text-decoration: none;
+    }
+    .theme-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .theme-bar-label {
+      font-size: 12px;
+      opacity: 0.8;
+      margin-right: 4px;
+    }
+    .theme-btn {
+      border: 1px solid rgba(128, 128, 128, 0.35);
+      background: #ffffff;
+      color: #333333;
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .theme-btn.active {
+      border-color: #007aff;
+      background: #007aff;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .main-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .notice-banner {
+      background: #fff8e6;
+      border: 1px solid #f0d38b;
+      border-left: 4px solid #d4961a;
+      color: #5c4308;
+      padding: 14px 18px;
+      border-radius: 3px;
+      margin-bottom: 20px;
+    }
+    .notice-banner strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 3px;
+      background: #f2f4f7;
+      color: #007aff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: #222;
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #666;
+    }
+    .panel {
+      background: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+    .panel-heading {
+      background: #f5f5f5;
+      border-bottom: 1px solid #ddd;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-body {
+      padding: 16px;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .demo-link {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+      border: 1px solid #e2e2e2;
+      border-radius: 3px;
+      background: #fafafa;
+      color: #222;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .demo-link:hover {
+      border-color: #007aff;
+      background: #f0f7ff;
+      text-decoration: none;
+    }
+    .demo-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #666;
+      margin-bottom: 2px;
+    }
+    .demo-name {
+      font-weight: 600;
+      color: #007aff;
+    }
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 8px;
+    }
+    .icon-cell {
+      border: 1px solid #eaeaea;
+      border-radius: 3px;
+      padding: 10px 8px;
+      text-align: center;
+      background: #fcfcfc;
+      font-size: 11px;
+      color: #555;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .icon-cell i {
+      display: block;
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 6px;
+    }
+    .search-input {
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      padding: 5px 10px;
+      font-size: 13px;
+      min-width: 240px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+    th {
+      background: #fafafa;
+      color: #444;
+      font-weight: 600;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .footer {
+      border-top: 1px solid rgba(128, 128, 128, 0.25);
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+    }
+    .theme-dark-text .stat-label,
+    .theme-dark-text .footer {
+      color: #e5e5e5;
+    }
+    .theme-dark-text .notice-banner {
+      color: #4a3504;
+    }
+    @media (max-width: 640px) {
+      .navbar-inverse {
+        height: auto;
+        padding: 10px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .main-container {
+        padding: 16px;
+      }
+      .search-input {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar-inverse">
+    <a class="navbar-brand" href="/">
+      <i class="clip-grid-2"></i>
+      <span>NDH Admin Assets</span>
+    </a>
+    <div class="theme-bar" role="group" aria-label="Clip-One Theme Switcher">
+      <span class="theme-bar-label">Theme:</span>
+      <button type="button" class="theme-btn active" data-theme="theme_light.css">Light</button>
+      <button type="button" class="theme-btn" data-theme="theme_dark.css">Dark</button>
+      <button type="button" class="theme-btn" data-theme="theme_navy.css">Navy</button>
+      <button type="button" class="theme-btn" data-theme="theme_green.css">Green</button>
+      <button type="button" class="theme-btn" data-theme="theme_black_and_white.css">B&amp;W</button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="notice-banner">
+      <strong>Imported Repository Notice (nishant123/ndh)</strong>
+      This repository imported only static assets under <code>/admin/assets/</code> (1,000 files total, stopping at
+      <code>admin/assets/plugins/bootstrap-daterangepicker/README.md</code>). No root <code>index.html</code>,
+      <code>package.json</code>, or application backend pages were present in the import. Use the theme switcher,
+      plugin demos, and asset browser below to inspect everything that was included.
+    </div>
+
+    <section class="stats-grid" aria-label="Asset Summary">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="clip-folder-open"></i></div>
+        <div>
+          <div class="stat-value" id="stat-total">-</div>
+          <div class="stat-label">Total Files</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="clip-file-css"></i></div>
+        <div>
+          <div class="stat-value" id="stat-css">-</div>
+          <div class="stat-label">Stylesheets</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="clip-code"></i></div>
+        <div>
+          <div class="stat-value" id="stat-js">-</div>
+          <div class="stat-label">JS Modules</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="clip-puzzle"></i></div>
+        <div>
+          <div class="stat-value" id="stat-plugins">-</div>
+          <div class="stat-label">Plugin Folders</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="clip-images"></i></div>
+        <div>
+          <div class="stat-value" id="stat-images">-</div>
+          <div class="stat-label">Images</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <h2 class="panel-title"><i class="clip-screen"></i> Interactive Plugin Demos &amp; Docs</h2>
+      </div>
+      <div class="panel-body">
+        <div class="demo-grid" id="demo-grid">
+          <span>Loading demos...</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <h2 class="panel-title"><i class="clip-star-3"></i> Clip-Font Icon Sample</h2>
+      </div>
+      <div class="panel-body">
+        <div class="icon-grid" id="icon-grid"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <h2 class="panel-title"><i class="clip-list-2"></i> Core Assets (/admin/assets/)</h2>
+        <input id="asset-search" class="search-input" type="search" placeholder="Filter by path..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Path</th>
+              <th>Size</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody id="asset-tbody">
+            <tr><td colspan="3">Loading assets...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Serving imported static assets from <code>/admin/assets/</code> via Node.js &amp; Express.
+  </footer>
+
+  <script>
+    (function () {
+      var skinLink = document.getElementById('skin_color');
+      var themeBtns = document.querySelectorAll('.theme-btn');
+      var darkThemes = {
+        'theme_dark.css': true,
+        'theme_navy.css': true,
+        'theme_green.css': true
+      };
+
+      function applyTheme(file) {
+        skinLink.setAttribute('href', '/admin/assets/css/' + file);
+        document.body.classList.toggle('theme-dark-text', !!darkThemes[file]);
+        themeBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-theme') === file);
+        });
+      }
+
+      themeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyTheme(btn.getAttribute('data-theme'));
+        });
+      });
+
+      var sampleIcons = [
+        'clip-home', 'clip-cog', 'clip-cart', 'clip-database',
+        'clip-stats', 'clip-bars', 'clip-user', 'clip-shop_users',
+        'clip-calendar', 'clip-search', 'clip-file-css', 'clip-code',
+        'clip-folder-open', 'clip-images', 'clip-puzzle', 'clip-screen',
+        'clip-download', 'clip-upload', 'clip-link', 'clip-tag-2',
+        'clip-locked', 'clip-unlocked', 'clip-wrench', 'clip-globe'
+      ];
+      var iconGrid = document.getElementById('icon-grid');
+      sampleIcons.forEach(function (cls) {
+        var cell = document.createElement('div');
+        cell.className = 'icon-cell';
+        cell.title = cls;
+        var icon = document.createElement('i');
+        icon.className = cls;
+        var label = document.createElement('span');
+        label.textContent = cls.replace(/^clip-/, '');
+        cell.appendChild(icon);
+        cell.appendChild(label);
+        iconGrid.appendChild(cell);
+      });
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      var allCoreFiles = [];
+      function renderFiles(query) {
+        var tbody = document.getElementById('asset-tbody');
+        var q = (query || '').trim().toLowerCase();
+        var filtered = q
+          ? allCoreFiles.filter(function (f) { return f.path.toLowerCase().indexOf(q) !== -1; })
+          : allCoreFiles;
+
+        tbody.innerHTML = '';
+        if (!filtered.length) {
+          var emptyRow = document.createElement('tr');
+          var emptyCell = document.createElement('td');
+          emptyCell.colSpan = 3;
+          emptyCell.textContent = 'No matching files.';
+          emptyRow.appendChild(emptyCell);
+          tbody.appendChild(emptyRow);
+          return;
+        }
+
+        filtered.forEach(function (file) {
+          var tr = document.createElement('tr');
+
+          var pathTd = document.createElement('td');
+          var code = document.createElement('code');
+          code.textContent = file.path;
+          pathTd.appendChild(code);
+
+          var sizeTd = document.createElement('td');
+          sizeTd.textContent = formatBytes(file.size);
+
+          var linkTd = document.createElement('td');
+          var a = document.createElement('a');
+          a.href = '/' + file.path;
+          a.textContent = 'Open';
+          linkTd.appendChild(a);
+
+          tr.appendChild(pathTd);
+          tr.appendChild(sizeTd);
+          tr.appendChild(linkTd);
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById('asset-search').addEventListener('input', function (e) {
+        renderFiles(e.target.value);
+      });
+
+      fetch('/api/assets')
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          document.getElementById('stat-total').textContent = data.totalFiles;
+          document.getElementById('stat-css').textContent = data.css.length;
+          document.getElementById('stat-js').textContent = data.js.length;
+          document.getElementById('stat-plugins').textContent = data.plugins.length;
+          document.getElementById('stat-images').textContent = data.images.length;
+
+          var demoGrid = document.getElementById('demo-grid');
+          demoGrid.innerHTML = '';
+          data.demos.forEach(function (demo) {
+            var a = document.createElement('a');
+            a.className = 'demo-link';
+            a.href = demo.url;
+
+            var cat = document.createElement('span');
+            cat.className = 'demo-cat';
+            cat.textContent = demo.category;
+
+            var name = document.createElement('span');
+            name.className = 'demo-name';
+            name.textContent = demo.name;
+
+            a.appendChild(cat);
+            a.appendChild(name);
+            demoGrid.appendChild(a);
+          });
+
+          allCoreFiles = data.coreFiles || [];
+          renderFiles('');
+        })
+        .catch(function () {
+          document.getElementById('demo-grid').textContent = 'Unable to load asset list.';
+          document.getElementById('asset-tbody').innerHTML = '<tr><td colspan="3">Unable to load asset list.</td></tr>';
+        });
+    })();
+  </script>
+</body>
+</html>

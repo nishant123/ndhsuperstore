@@ -1,0 +1,8 @@
+{
+  "name": "ndhsupermarket",
+  "description": "100% pure veg supermarket storefront with 800+ individual items across fresh produce, dairy, pantry, snacks & drinks, stationery, clothing, personal care, and daily uses, plus live admin orders, Online Payments, and Cash on Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

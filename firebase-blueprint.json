@@ -1,0 +1,399 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Storefront catalog item displayed in the NDH shop and managed by admins.",
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Fresh Produce", "Dairy", "Pantry", "Snacks & Drinks", "Stationery", "Clothing", "Personal Care", "Daily Uses"]
+        },
+        "price": {
+          "type": "number"
+        },
+        "compareAtPrice": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "number"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "material": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "dimensions": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "variantLabel": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sku",
+        "name",
+        "category",
+        "price",
+        "stock",
+        "imageUrl",
+        "description",
+        "material",
+        "dimensions",
+        "variantLabel",
+        "active",
+        "featured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record supporting Online Payment and Cash on Delivery (COD).",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^NDH-[A-Z0-9]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s]+$"
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "postalCode": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 10,
+          "pattern": "^[0-9]+$"
+        },
+        "deliveryNotes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list (1-20) of ordered line item summaries."
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "codFee": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["online", "cod"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["paid", "cod_pending", "refunded"]
+        },
+        "paymentChannel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "paymentRef": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["confirmed", "processing", "shipped", "delivered", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "shippingAddress",
+        "city",
+        "state",
+        "postalCode",
+        "deliveryNotes",
+        "items",
+        "subtotal",
+        "shippingFee",
+        "codFee",
+        "total",
+        "paymentMethod",
+        "paymentStatus",
+        "paymentChannel",
+        "paymentRef",
+        "orderStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit admin allowlist entry keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Sentinel configuration document tracking one-time catalog seeding.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "updatedAt"]
+    },
+    "DriverRecord": {
+      "title": "DriverRecord",
+      "description": "Authorized delivery boy allowlist entry keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s]*$"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "phone", "active", "createdAt", "updatedAt"]
+    },
+    "DeliveryTracking": {
+      "title": "DeliveryTracking",
+      "description": "Compact live GPS tracking document for an assigned order, updated throttled by the assigned delivery boy or admin.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "orderNumber": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^NDH-[A-Z0-9]+$"
+        },
+        "customerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "shippingAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "driverUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "driverName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "driverPhone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "storeLat": { "type": "number" },
+        "storeLng": { "type": "number" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "destLat": { "type": "number" },
+        "destLng": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "heading": { "type": "number" },
+        "speed": { "type": "number" },
+        "isSharing": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["assigned", "picked_up", "on_the_way", "arriving", "delivered"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "orderNumber",
+        "customerUid",
+        "customerName",
+        "customerPhone",
+        "shippingAddress",
+        "driverUid",
+        "driverName",
+        "driverPhone",
+        "storeLat",
+        "storeLng",
+        "lat",
+        "lng",
+        "accuracy",
+        "heading",
+        "speed",
+        "isSharing",
+        "status",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Storefront product catalog. Active products are publicly readable; writes require admin privileges."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII, payment method (online or cod), and fulfillment status. Isolated per userId with admin override."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role documents keyed by UID."
+    },
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Storefront configuration and one-time seed sentinel."
+    },
+    "/drivers/{driverUid}": {
+      "schema": { "$ref": "#/entities/DriverRecord" },
+      "description": "Authorized delivery boy accounts managed exclusively by store admins."
+    },
+    "/deliveries/{deliveryId}": {
+      "schema": { "$ref": "#/entities/DeliveryTracking" },
+      "description": "Live delivery GPS coordinates readable only by the owning customer, assigned delivery boy, or admin."
+    }
+  }
+}
